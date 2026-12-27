@@ -1,5 +1,5 @@
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/core/CoreOutboundBuilder.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/core/CoreOutboundBuilder.kt
-index 33ec71b2b86deb5db70a7330de18cda06ea9003b..236bead78597dbf4b4abf6d1b2c16e59b853a98b 100644
+index 3651f99..ee1d3b2 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/core/CoreOutboundBuilder.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/core/CoreOutboundBuilder.kt
 @@ -10,6 +10,7 @@ import com.v2ray.ang.enums.NetworkType
@@ -10,7 +10,7 @@ index 33ec71b2b86deb5db70a7330de18cda06ea9003b..236bead78597dbf4b4abf6d1b2c16e59
  import com.v2ray.ang.util.HttpUtil
  import com.v2ray.ang.util.JsonUtil
  import com.v2ray.ang.util.LogUtil
-@@ -672,11 +673,30 @@ object CoreOutboundBuilder {
+@@ -741,11 +742,30 @@ object CoreOutboundBuilder {
  
          streamSettings.security = streamSecurity.nullIfBlank()
          if (streamSettings.security == null) return
@@ -42,7 +42,7 @@ index 33ec71b2b86deb5db70a7330de18cda06ea9003b..236bead78597dbf4b4abf6d1b2c16e59
              verifyPeerCertByName = profileItem.verifyPeerCertByName.nullIfBlank(),
              pinnedPeerCertSha256 = profileItem.pinnedCA256.nullIfBlank(),
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/UrlContentRequest.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/UrlContentRequest.kt
-index c8440a4f3d0a9b3dfb0a74729e2f13eb34e1eefa..62c56e3a3c30c2700f4899f28beef0c18687a0c2 100644
+index c8440a4..62c56e3 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/UrlContentRequest.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/UrlContentRequest.kt
 @@ -7,5 +7,8 @@ data class UrlContentRequest(
@@ -59,7 +59,7 @@ index c8440a4f3d0a9b3dfb0a74729e2f13eb34e1eefa..62c56e3a3c30c2700f4899f28beef0c1
 +)
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/MtlsCertificateEntry.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/MtlsCertificateEntry.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..6ad7439d55808420749446bf2c82b766e457e1a6
+index 0000000..6ad7439
 --- /dev/null
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/MtlsCertificateEntry.kt
 @@ -0,0 +1,23 @@
@@ -87,10 +87,10 @@ index 0000000000000000000000000000000000000000..6ad7439d55808420749446bf2c82b766
 +    fun isComplete(): Boolean = certPath.isNotBlank() && keyPath.isNotBlank()
 +}
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/ProfileItem.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/ProfileItem.kt
-index 8d60f39470b9946433d1bf8cd2f725c13dde4d91..4ba61b932eeadf6ce65901bcc4e1433f99e8cc11 100644
+index 419a359..5dd9f64 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/ProfileItem.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/ProfileItem.kt
-@@ -47,6 +47,8 @@ data class ProfileItem(
+@@ -57,6 +57,8 @@ data class ProfileItem(
      var echConfigList: String? = null,
      var verifyPeerCertByName: String? = null,
      var pinnedCA256: String? = null,
@@ -100,7 +100,7 @@ index 8d60f39470b9946433d1bf8cd2f725c13dde4d91..4ba61b932eeadf6ce65901bcc4e1433f
      var publicKey: String? = null,
      var shortId: String? = null,
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/SubscriptionItem.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/SubscriptionItem.kt
-index 258400fe0c74decc07cf492e08b8ffb09b64737b..4c8fbe1e9d938b78a894a4ef0d6770bae8687a2e 100644
+index 258400f..4c8fbe1 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/SubscriptionItem.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/dto/entities/SubscriptionItem.kt
 @@ -15,5 +15,9 @@ data class SubscriptionItem(
@@ -114,10 +114,10 @@ index 258400fe0c74decc07cf492e08b8ffb09b64737b..4c8fbe1e9d938b78a894a4ef0d6770ba
  )
  
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/handler/AngConfigManager.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/handler/AngConfigManager.kt
-index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf72604107874d67e2b 100644
+index 223c7d1..015db61 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/handler/AngConfigManager.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/handler/AngConfigManager.kt
-@@ -31,6 +31,7 @@ import com.v2ray.ang.util.QRCodeDecoder
+@@ -32,6 +32,7 @@ import com.v2ray.ang.util.QRCodeDecoder
  import com.v2ray.ang.util.Utils
  import okhttp3.Headers
  import java.net.URI
@@ -125,7 +125,7 @@ index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf726041078
  
  object AngConfigManager {
  
-@@ -304,10 +305,13 @@ object AngConfigManager {
+@@ -305,10 +306,13 @@ object AngConfigManager {
      ) {
          val keyToProfile = linkedMapOf<String, ProfileItem>()
          val rawConfigs = mutableMapOf<String, String>()
@@ -140,7 +140,7 @@ index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf726041078
              parsed.rawConfig?.let { raw -> rawConfigs[key] = raw }
          }
  
-@@ -319,6 +323,26 @@ object AngConfigManager {
+@@ -321,6 +325,26 @@ object AngConfigManager {
          )
      }
  
@@ -167,7 +167,7 @@ index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf726041078
      /**
       * Parses a custom configuration server.
       *
-@@ -511,6 +535,19 @@ object AngConfigManager {
+@@ -513,6 +537,19 @@ object AngConfigManager {
              val proxyUsername = SettingsManager.getSocksUsername()
              val proxyPassword = SettingsManager.getSocksPassword()
  
@@ -187,7 +187,7 @@ index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf726041078
              // Account info (traffic, expiry, support link) the panel sends in the response headers.
              var usageInfo: SubscriptionUsageInfo? = null
              val captureUsageInfo: (Headers) -> Unit = { headers ->
-@@ -532,7 +569,10 @@ object AngConfigManager {
+@@ -534,7 +571,10 @@ object AngConfigManager {
                          timeout = 15000,
                          httpPort = httpPort,
                          proxyUsername = proxyUsername,
@@ -199,7 +199,7 @@ index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf726041078
                      ),
                      captureUsageInfo
                  )
-@@ -546,7 +586,10 @@ object AngConfigManager {
+@@ -548,7 +588,10 @@ object AngConfigManager {
                          UrlContentRequest(
                              url = url,
                              userAgent = userAgent,
@@ -213,7 +213,7 @@ index 686a509c909e583c037cd8f968b79e6863f1e722..f4630fb6e9cf3286a363cdf726041078
                      )
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/handler/MtlsCertificateManager.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/handler/MtlsCertificateManager.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..78f9a5300eadee8ca08348746845cb152a96332a
+index 0000000..78f9a53
 --- /dev/null
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/handler/MtlsCertificateManager.kt
 @@ -0,0 +1,296 @@
@@ -513,38 +513,378 @@ index 0000000000000000000000000000000000000000..78f9a5300eadee8ca08348746845cb15
 +        return capped.ifBlank { "cert" }
 +    }
 +}
-diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/BaseServerActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/BaseServerActivity.kt
-index 59580f1fe90ff9aa56a37fb219635ce452ecac4b..d7553b902b27655ddeedd24b6a6cea35ae00c2f5 100644
---- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/BaseServerActivity.kt
-+++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/BaseServerActivity.kt
-@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringArrayResource
+diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
+index 73c1a21..829c4dd 100644
+--- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
++++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
+@@ -22,8 +22,11 @@ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.saveable.listSaver
+ import androidx.compose.runtime.saveable.rememberSaveable
+ import androidx.compose.runtime.setValue
++import androidx.compose.runtime.snapshots.SnapshotStateList
++import androidx.compose.runtime.toMutableStateList
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.res.painterResource
+@@ -36,10 +39,13 @@ import androidx.lifecycle.lifecycleScope
+ import androidx.lifecycle.repeatOnLifecycle
+ import com.v2ray.ang.AppConfig
+ import com.v2ray.ang.R
++import com.v2ray.ang.dto.entities.MtlsCertificateEntry
+ import com.v2ray.ang.dto.entities.SubscriptionItem
+ import com.v2ray.ang.extension.toLongEx
++import com.v2ray.ang.extension.toast
+ import com.v2ray.ang.handler.MmkvManager
+-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
++import com.v2ray.ang.handler.MtlsCertificateManager
++import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
+ import com.v2ray.ang.ui.mobile.compose.AppTopBar
+ import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
+ import com.v2ray.ang.ui.mobile.compose.FormTextField
+@@ -47,11 +53,23 @@ import com.v2ray.ang.ui.mobile.compose.NavigationBarsSpacer
+ import com.v2ray.ang.ui.mobile.compose.ServerSelectListDialog
+ import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
+ import com.v2ray.ang.ui.mobile.compose.verticalScrollbar
++import com.v2ray.ang.util.JsonUtil
+ import com.v2ray.ang.util.Utils
+ import com.v2ray.ang.vm.SubEditViewModel
++import java.util.UUID
++import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
+ 
+-class SubEditActivity : BaseComponentActivity() {
++private val mtlsCertListSaver = listSaver<SnapshotStateList<MtlsCertificateEntry>, String>(
++    save = { entries -> entries.map { JsonUtil.toJson(it) } },
++    restore = { saved ->
++        saved.mapNotNull { JsonUtil.fromJsonSafe(it, MtlsCertificateEntry::class.java) }
++            .toMutableStateList()
++    }
++)
++
++class SubEditActivity : HelperBaseComponentActivity() {
+     private val viewModel: SubEditViewModel by viewModels()
+ 
+     private val editSubId by lazy { intent.getStringExtra("subId").orEmpty() }
+@@ -82,6 +100,89 @@ class SubEditActivity : BaseComponentActivity() {
+     }
+ 
+     @Composable
++    private fun pickSubscriptionMtlsFile(
++        entries: MutableList<MtlsCertificateEntry>,
++        entryId: String,
++        kind: String,
++    ) {
++        val entry = entries.firstOrNull { it.id == entryId } ?: return
++        val isKeyFile = kind == MtlsCertificateManager.KIND_KEY
++        val isClient = entry.usage == MtlsCertificateManager.USAGE_CLIENT
++        val requireCa = !isKeyFile && entry.usage == MtlsCertificateManager.USAGE_CLIENT_AUTHORITY
++        launchFileChooser { uri ->
++            if (uri == null) return@launchFileChooser
++            lifecycleScope.launch {
++                val imported = withContext(Dispatchers.IO) {
++                    MtlsCertificateManager.importFile(this@SubEditActivity, uri)
++                }
++                if (imported == null) {
++                    toast(R.string.mtls_error_copy_failed)
++                    return@launch
++                }
++                val valid = withContext(Dispatchers.IO) {
++                    if (isKeyFile) {
++                        if (isClient) {
++                            MtlsCertificateManager.validatePrivateKeyForFetch(imported.path)
++                        } else {
++                            MtlsCertificateManager.validatePrivateKey(imported.path)
++                        }
++                    } else {
++                        MtlsCertificateManager.validateCertificate(imported.path, requireCa)
++                    }
++                }
++                if (!valid) {
++                    withContext(Dispatchers.IO) {
++                        MtlsCertificateManager.deleteQuietly(this@SubEditActivity, imported.path)
++                    }
++                    toast(
++                        if (isKeyFile) R.string.mtls_error_invalid_key
++                        else R.string.mtls_error_invalid_cert
++                    )
++                    return@launch
++                }
++                val index = entries.indexOfFirst { it.id == entryId }
++                if (index < 0) {
++                    withContext(Dispatchers.IO) {
++                        MtlsCertificateManager.deleteQuietly(this@SubEditActivity, imported.path)
++                    }
++                    return@launch
++                }
++                val current = entries[index]
++                entries[index] = if (isKeyFile) {
++                    current.copy(keyPath = imported.path, keyName = imported.displayName)
++                } else {
++                    current.copy(certPath = imported.path, certName = imported.displayName)
++                }
++            }
++        }
++    }
++
++    private fun pickSubscriptionServerCa(onPicked: (MtlsCertificateManager.ImportedFile) -> Unit) {
++        launchFileChooser { uri ->
++            if (uri == null) return@launchFileChooser
++            lifecycleScope.launch {
++                val imported = withContext(Dispatchers.IO) {
++                    MtlsCertificateManager.importFile(this@SubEditActivity, uri)
++                }
++                if (imported == null) {
++                    toast(R.string.mtls_error_copy_failed)
++                    return@launch
++                }
++                val valid = withContext(Dispatchers.IO) {
++                    MtlsCertificateManager.validateCertificateBundle(imported.path)
++                }
++                if (!valid) {
++                    withContext(Dispatchers.IO) {
++                        MtlsCertificateManager.deleteQuietly(this@SubEditActivity, imported.path)
++                    }
++                    toast(R.string.mtls_error_invalid_cert)
++                    return@launch
++                }
++                onPicked(imported)
++            }
++        }
++    }
++
+     override fun ScreenContent() {
+         SubEditScreen(
+             editSubId = editSubId,
+@@ -89,7 +190,11 @@ class SubEditActivity : BaseComponentActivity() {
+             profileSuggestions = suggestions,
+             onBackClick = { finish() },
+             onSave = { item -> viewModel.saveSubscription(editSubId, item) },
+-            onDelete = { viewModel.deleteSubscription(editSubId) }
++            onDelete = { viewModel.deleteSubscription(editSubId) },
++            onPickMtlsFile = { entries, entryId, kind ->
++                pickSubscriptionMtlsFile(entries, entryId, kind)
++            },
++            onPickServerCa = { onPicked -> pickSubscriptionServerCa(onPicked) }
+         )
+     }
+ }
+@@ -101,7 +206,9 @@ fun SubEditScreen(
+     profileSuggestions: List<String>,
+     onBackClick: () -> Unit,
+     onSave: (SubscriptionItem) -> Unit,
+-    onDelete: () -> Unit
++    onDelete: () -> Unit,
++    onPickMtlsFile: (MutableList<MtlsCertificateEntry>, String, String) -> Unit,
++    onPickServerCa: ((MtlsCertificateManager.ImportedFile) -> Unit) -> Unit
+ ) {
+     var remarks by rememberSaveable { mutableStateOf(initial.remarks.orEmpty()) }
+     var isRemarksError by rememberSaveable { mutableStateOf(false) }
+@@ -118,6 +225,17 @@ fun SubEditScreen(
+     var prevProfile by rememberSaveable { mutableStateOf(initial.prevProfile ?: "") }
+     var nextProfile by rememberSaveable { mutableStateOf(initial.nextProfile ?: "") }
+ 
++    var mtlsEnabled by rememberSaveable { mutableStateOf(initial.mtlsEnabled) }
++    val mtlsCertificates = rememberSaveable(saver = mtlsCertListSaver) {
++        initial.mtlsCertificates.orEmpty()
++            .map { entry ->
++                if (entry.id.isBlank()) entry.copy(id = UUID.randomUUID().toString()) else entry
++            }
++            .toMutableStateList()
++    }
++    var serverCaPath by rememberSaveable { mutableStateOf(initial.serverCaPath.orEmpty()) }
++    var serverCaName by rememberSaveable { mutableStateOf(initial.serverCaName.orEmpty()) }
++
+     var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
+     var showPrevProfileDialog by rememberSaveable { mutableStateOf(false) }
+     var showNextProfileDialog by rememberSaveable { mutableStateOf(false) }
+@@ -137,6 +255,10 @@ fun SubEditScreen(
+         subItem.prevProfile = prevProfile
+         subItem.nextProfile = nextProfile
+         subItem.allowInsecureUrl = allowInsecureUrl
++        subItem.mtlsEnabled = mtlsEnabled
++        subItem.mtlsCertificates = mtlsCertificates.toList()
++        subItem.serverCaPath = serverCaPath.ifBlank { null }
++        subItem.serverCaName = serverCaName.ifBlank { null }
+         return subItem
+     }
+ 
+@@ -229,6 +351,29 @@ fun SubEditScreen(
+                 checked = allowInsecureUrl,
+                 onCheckedChange = { allowInsecureUrl = it }
+             )
++            SubscriptionMtlsSection(
++                enabled = mtlsEnabled,
++                entries = mtlsCertificates,
++                serverCaPath = serverCaPath,
++                serverCaName = serverCaName,
++                onEnabledChange = { mtlsEnabled = it },
++                onPickFile = { entryId, kind ->
++                    onPickMtlsFile(mtlsCertificates, entryId, kind)
++                },
++                onDelete = { entryId ->
++                    mtlsCertificates.removeAll { it.id == entryId }
++                },
++                onPickServerCa = {
++                    onPickServerCa { imported ->
++                        serverCaPath = imported.path
++                        serverCaName = imported.displayName
++                    }
++                },
++                onClearServerCa = {
++                    serverCaPath = ""
++                    serverCaName = ""
++                }
++            )
+             ProfileSelectDialogField(
+                 label = stringResource(R.string.sub_setting_pre_profile),
+                 placeholder = stringResource(R.string.sub_setting_pre_profile_tip),
+diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubscriptionMtlsSection.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubscriptionMtlsSection.kt
+new file mode 100644
+index 0000000..d56119d
+--- /dev/null
++++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubscriptionMtlsSection.kt
+@@ -0,0 +1,101 @@
++package com.v2ray.ang.ui.mobile
++
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.padding
++import androidx.compose.material3.Card
++import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.Text
++import androidx.compose.material3.TextButton
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.res.stringResource
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.dp
++import com.v2ray.ang.R
++import com.v2ray.ang.dto.entities.MtlsCertificateEntry
++import com.v2ray.ang.ui.mobile.server.MtlsCertificatesSection
++
++/**
++ * Subscription-level mTLS configuration: the certificate list shared by the
++ * subscription fetch and the imported TLS nodes, plus an optional CA used only
++ * to verify the subscription server.
++ *
++ * Uses a plain [Column] because the subscription editor already scrolls.
++ */
++@Composable
++fun SubscriptionMtlsSection(
++    enabled: Boolean,
++    entries: MutableList<MtlsCertificateEntry>,
++    serverCaPath: String,
++    serverCaName: String,
++    onEnabledChange: (Boolean) -> Unit,
++    onPickFile: (entryId: String, kind: String) -> Unit,
++    onDelete: (entryId: String) -> Unit,
++    onPickServerCa: () -> Unit,
++    onClearServerCa: () -> Unit,
++    modifier: Modifier = Modifier,
++) {
++    Column(
++        modifier = modifier.fillMaxWidth(),
++        verticalArrangement = Arrangement.spacedBy(8.dp)
++    ) {
++        MtlsCertificatesSection(
++            enabled = enabled,
++            entries = entries,
++            onEnabledChange = onEnabledChange,
++            onPickFile = onPickFile,
++            onDelete = onDelete,
++            title = stringResource(R.string.sub_mtls_enabled),
++            summary = stringResource(R.string.sub_mtls_enabled_summary)
++        )
++
++        if (enabled) {
++            Card(
++                modifier = Modifier
++                    .fillMaxWidth()
++                    .padding(horizontal = 16.dp)
++            ) {
++                Column(
++                    modifier = Modifier.padding(12.dp),
++                    verticalArrangement = Arrangement.spacedBy(4.dp)
++                ) {
++                    Row(verticalAlignment = Alignment.CenterVertically) {
++                        Text(
++                            text = stringResource(R.string.sub_mtls_server_ca),
++                            style = MaterialTheme.typography.titleSmall,
++                            modifier = Modifier.weight(1f)
++                        )
++                        if (serverCaPath.isNotBlank()) {
++                            TextButton(onClick = onClearServerCa) {
++                                Text(stringResource(R.string.sub_mtls_server_ca_clear))
++                            }
++                        }
++                    }
++                    Row(
++                        modifier = Modifier.fillMaxWidth(),
++                        verticalAlignment = Alignment.CenterVertically
++                    ) {
++                        Text(
++                            text = if (serverCaPath.isBlank()) {
++                                stringResource(R.string.sub_mtls_server_ca_empty)
++                            } else {
++                                serverCaName
++                            },
++                            style = MaterialTheme.typography.bodySmall,
++                            maxLines = 1,
++                            overflow = TextOverflow.Ellipsis,
++                            modifier = Modifier.weight(1f)
++                        )
++                        TextButton(onClick = onPickServerCa) {
++                            Text(stringResource(R.string.sub_mtls_server_ca_select))
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
+diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt
+index d07f2a4..6c767d1 100644
+--- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt
++++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt
+@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringArrayResource
  import androidx.compose.ui.res.stringResource
  import androidx.compose.ui.text.input.KeyboardType
  import androidx.compose.ui.unit.dp
 +import androidx.lifecycle.lifecycleScope
+ import com.v2ray.ang.AppConfig
  import com.v2ray.ang.AppConfig.REALITY
  import com.v2ray.ang.AppConfig.TLS
- import com.v2ray.ang.R
-@@ -39,7 +40,8 @@ import com.v2ray.ang.extension.toastSuccess
- import com.v2ray.ang.handler.AngConfigManager
- import com.v2ray.ang.handler.CertificateFingerprintManager
+@@ -38,7 +39,9 @@ import com.v2ray.ang.dto.entities.ProfileItem
+ import com.v2ray.ang.enums.EConfigType
+ import com.v2ray.ang.enums.NetworkType
  import com.v2ray.ang.handler.MmkvManager
--import com.v2ray.ang.ui.base.BaseComponentActivity
+-import com.v2ray.ang.ui.mobile.base.BaseComponentActivity
++import com.v2ray.ang.extension.toast
 +import com.v2ray.ang.handler.MtlsCertificateManager
-+import com.v2ray.ang.ui.base.HelperBaseComponentActivity
- import com.v2ray.ang.ui.compose.AppTopBar
- import com.v2ray.ang.ui.compose.DeleteConfirmDialog
- import com.v2ray.ang.ui.compose.FormDropdownField
-@@ -53,7 +55,7 @@ import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.withContext
++import com.v2ray.ang.ui.mobile.base.HelperBaseComponentActivity
+ import com.v2ray.ang.ui.mobile.compose.AppTopBar
+ import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
+ import com.v2ray.ang.ui.mobile.compose.FormDropdownField
+@@ -52,8 +55,10 @@ import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishDeleted
+ import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishSaved
+ import com.v2ray.ang.vm.ServerViewModel
+ import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.withContext
  
 -abstract class BaseServerActivity : BaseComponentActivity() {
 +abstract class BaseServerActivity : HelperBaseComponentActivity() {
  
      protected abstract val serverConfigType: EConfigType
- 
-@@ -354,6 +356,11 @@ abstract class BaseServerActivity : BaseComponentActivity() {
+     protected val viewModel: ServerViewModel by viewModels()
+@@ -415,6 +420,11 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                  ) {
                      Text(stringResource(R.string.pinned_ca256_action_fetch))
                  }
@@ -556,29 +896,11 @@ index 59580f1fe90ff9aa56a37fb219635ce452ecac4b..d7553b902b27655ddeedd24b6a6cea35
              } else if (state.streamSecurity == REALITY) {
                  FormTextField(
                      stringResource(R.string.server_lab_public_key),
-@@ -427,9 +434,84 @@ abstract class BaseServerActivity : BaseComponentActivity() {
-             toast(R.string.server_lab_final_mask)
-             return false
-         }
-+        if (state.mtlsEnabled && state.streamSecurity == TLS) {
-+            if (state.mtlsCertificates.isEmpty()) {
-+                toast(R.string.mtls_error_empty)
-+                return false
-+            }
-+            for (entry in state.mtlsCertificates) {
-+                if (!MtlsCertificateManager.isValidFile(entry.certPath)) {
-+                    toast(R.string.mtls_error_cert_missing)
-+                    return false
-+                }
-+                if (!MtlsCertificateManager.isValidFile(entry.keyPath)) {
-+                    toast(R.string.mtls_error_key_missing)
-+                    return false
-+                }
-+            }
-+        }
-         return true
+@@ -450,6 +460,66 @@ abstract class BaseServerActivity : BaseComponentActivity() {
+         return viewModel.validateCommonConfig(state, config)
      }
  
++
 +    private fun pickMtlsFile(state: ServerUiState, entryId: String, kind: String) {
 +        val entry = state.mtlsCertificates.firstOrNull { it.id == entryId } ?: return
 +        val isKeyFile = kind == MtlsCertificateManager.KIND_KEY
@@ -639,15 +961,15 @@ index 59580f1fe90ff9aa56a37fb219635ce452ecac4b..d7553b902b27655ddeedd24b6a6cea35
 +    }
 +
      protected fun saveServer(state: ServerUiState): Boolean {
-         if (!validateBasicConfig(state)) return false
-         val config = state.toProfileItem(initialConfig)
-diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/MtlsCertificatesSection.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/MtlsCertificatesSection.kt
+         return viewModel.saveServer(
+             editGuid = editGuid,
+diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/MtlsCertificatesSection.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/MtlsCertificatesSection.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..7f90801626834ec58035f65516a610c96213e9b4
+index 0000000..5243d07
 --- /dev/null
-+++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/MtlsCertificatesSection.kt
++++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/MtlsCertificatesSection.kt
 @@ -0,0 +1,199 @@
-+package com.v2ray.ang.ui.server
++package com.v2ray.ang.ui.mobile.server
 +
 +import androidx.compose.foundation.clickable
 +import androidx.compose.foundation.layout.Arrangement
@@ -672,7 +994,7 @@ index 0000000000000000000000000000000000000000..7f90801626834ec58035f65516a610c9
 +import com.v2ray.ang.R
 +import com.v2ray.ang.dto.entities.MtlsCertificateEntry
 +import com.v2ray.ang.handler.MtlsCertificateManager
-+import com.v2ray.ang.ui.compose.SettingsSwitchItem
++import com.v2ray.ang.ui.mobile.compose.SettingsSwitchItem
 +import java.util.UUID
 +
 +/**
@@ -846,33 +1168,35 @@ index 0000000000000000000000000000000000000000..7f90801626834ec58035f65516a610c9
 +        }
 +    }
 +}
-diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/ServerUiState.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/ServerUiState.kt
-index 5f1e52e415b1157613a6549dede839c926ea50c1..17fb0186a61f416c95c5410ddc22418d7ee71177 100644
---- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/ServerUiState.kt
-+++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/server/ServerUiState.kt
+diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerUiState.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerUiState.kt
+index 6ed55ab..214881d 100644
+--- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerUiState.kt
++++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/ServerUiState.kt
 @@ -1,6 +1,7 @@
- package com.v2ray.ang.ui.server
+ package com.v2ray.ang.ui.mobile.server
  
  import androidx.compose.runtime.getValue
 +import androidx.compose.runtime.mutableStateListOf
  import androidx.compose.runtime.mutableStateOf
- import androidx.compose.runtime.saveable.Saver
+ import androidx.compose.runtime.saveable.listSaver
  import androidx.compose.runtime.setValue
-@@ -13,11 +14,13 @@ import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_ADDRESS_V4
- import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_ADDRESS_V6
+@@ -15,12 +16,15 @@ import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_ADDRESS_V6
  import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_MTU
  import com.v2ray.ang.AppConfig.WIREGUARD_LOCAL_REMOTE_DNS
+ import com.v2ray.ang.AppConfig.XDRIVE_SERVICE_GOOGLE_DRIVE
 +import com.v2ray.ang.dto.entities.MtlsCertificateEntry
  import com.v2ray.ang.dto.entities.ProfileItem
  import com.v2ray.ang.enums.EConfigType
  import com.v2ray.ang.enums.NetworkType
  import com.v2ray.ang.extension.nullIfBlank
  import com.v2ray.ang.util.JsonUtil
-+import java.util.UUID
  
++import java.util.UUID
++
  class ServerUiState(
      configType: EConfigType,
-@@ -71,6 +74,8 @@ class ServerUiState(
+     remarks: String = "",
+@@ -82,6 +86,8 @@ class ServerUiState(
      echConfigList: String = "",
      verifyPeerCertByName: String = "",
      pinnedCA256: String = "",
@@ -881,7 +1205,7 @@ index 5f1e52e415b1157613a6549dede839c926ea50c1..17fb0186a61f416c95c5410ddc22418d
      isFetchingCert: Boolean = false
  ) {
      var configType by mutableStateOf(configType)
-@@ -124,6 +129,10 @@ class ServerUiState(
+@@ -144,6 +150,10 @@ class ServerUiState(
      var echConfigList by mutableStateOf(echConfigList)
      var verifyPeerCertByName by mutableStateOf(verifyPeerCertByName)
      var pinnedCA256 by mutableStateOf(pinnedCA256)
@@ -892,7 +1216,7 @@ index 5f1e52e415b1157613a6549dede839c926ea50c1..17fb0186a61f416c95c5410ddc22418d
      var isFetchingCert by mutableStateOf(isFetchingCert)
  
      var isRemarksError by mutableStateOf(false)
-@@ -201,7 +210,9 @@ class ServerUiState(
+@@ -231,7 +241,9 @@ class ServerUiState(
              mldsa65Verify = mldsa65Verify,
              echConfigList = echConfigList,
              verifyPeerCertByName = verifyPeerCertByName,
@@ -903,7 +1227,7 @@ index 5f1e52e415b1157613a6549dede839c926ea50c1..17fb0186a61f416c95c5410ddc22418d
          )
      }
  
-@@ -260,7 +271,15 @@ class ServerUiState(
+@@ -310,7 +322,15 @@ class ServerUiState(
                  mldsa65Verify = initialConfig.mldsa65Verify ?: "",
                  echConfigList = initialConfig.echConfigList ?: "",
                  verifyPeerCertByName = initialConfig.verifyPeerCertByName ?: "",
@@ -920,404 +1244,14 @@ index 5f1e52e415b1157613a6549dede839c926ea50c1..17fb0186a61f416c95c5410ddc22418d
              )
  
          fun from(
-diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubEditActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubEditActivity.kt
-index 9a72addfbed8373de3d5a1f52212349388802adc..7df2166a65a279c0ae80532248a37e189f0098b5 100644
---- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubEditActivity.kt
-+++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubEditActivity.kt
-@@ -22,8 +22,11 @@ import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
- import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.saveable.listSaver
- import androidx.compose.runtime.saveable.rememberSaveable
- import androidx.compose.runtime.setValue
-+import androidx.compose.runtime.snapshots.SnapshotStateList
-+import androidx.compose.runtime.toMutableStateList
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.res.painterResource
-@@ -34,15 +37,18 @@ import androidx.compose.ui.unit.dp
- import androidx.lifecycle.lifecycleScope
- import com.v2ray.ang.AppConfig
- import com.v2ray.ang.R
-+import com.v2ray.ang.dto.entities.MtlsCertificateEntry
- import com.v2ray.ang.dto.entities.SubscriptionItem
- import com.v2ray.ang.enums.EConfigType
- import com.v2ray.ang.extension.toLongEx
-+import com.v2ray.ang.extension.toast
- import com.v2ray.ang.extension.toastSuccess
- import com.v2ray.ang.handler.MmkvManager
-+import com.v2ray.ang.handler.MtlsCertificateManager
- import com.v2ray.ang.handler.SettingsChangeManager
- import com.v2ray.ang.handler.SettingsManager
- import com.v2ray.ang.handler.SubscriptionUpdater
--import com.v2ray.ang.ui.base.BaseComponentActivity
-+import com.v2ray.ang.ui.base.HelperBaseComponentActivity
- import com.v2ray.ang.ui.compose.AppTopBar
- import com.v2ray.ang.ui.compose.DeleteConfirmDialog
- import com.v2ray.ang.ui.compose.FormTextField
-@@ -50,11 +56,22 @@ import com.v2ray.ang.ui.compose.NavigationBarsSpacer
- import com.v2ray.ang.ui.compose.ServerSelectListDialog
- import com.v2ray.ang.ui.compose.SettingsSwitchItem
- import com.v2ray.ang.ui.compose.verticalScrollbar
-+import com.v2ray.ang.util.JsonUtil
- import com.v2ray.ang.util.Utils
- import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.launch
-+import kotlinx.coroutines.withContext
-+import java.util.UUID
- 
--class SubEditActivity : BaseComponentActivity() {
-+private val mtlsCertListSaver = listSaver<SnapshotStateList<MtlsCertificateEntry>, String>(
-+    save = { entries -> entries.map { JsonUtil.toJson(it) } },
-+    restore = { saved ->
-+        saved.mapNotNull { JsonUtil.fromJsonSafe(it, MtlsCertificateEntry::class.java) }
-+            .toMutableStateList()
-+    }
-+)
-+
-+class SubEditActivity : HelperBaseComponentActivity() {
-     private val editSubId by lazy { intent.getStringExtra("subId").orEmpty() }
-     private lateinit var suggestions: List<String>
-     private lateinit var subItem: SubscriptionItem
-@@ -81,7 +98,11 @@ class SubEditActivity : BaseComponentActivity() {
-             profileSuggestions = suggestions,
-             onBackClick = { finish() },
-             onSave = { saveServer(it) },
--            onDelete = { deleteServer() }
-+            onDelete = { deleteServer() },
-+            onPickMtlsFile = { entries, entryId, kind ->
-+                pickSubscriptionMtlsFile(entries, entryId, kind)
-+            },
-+            onPickServerCa = { onPicked -> pickSubscriptionServerCa(onPicked) }
-         )
-     }
- 
-@@ -101,6 +122,7 @@ class SubEditActivity : BaseComponentActivity() {
-         if (subItem.autoUpdate && subItem.updateInterval < AppConfig.SUBSCRIPTION_MIN_INTERVAL_MINUTES) {
-             return false
-         }
-+        if (!validateSubscriptionMtls(subItem)) return false
- 
-         MmkvManager.encodeSubscription(editSubId, subItem)
-         SubscriptionUpdater.syncOne(subId = editSubId)
-@@ -110,6 +132,131 @@ class SubEditActivity : BaseComponentActivity() {
-         return true
-     }
- 
-+    private fun validateSubscriptionMtls(subItem: SubscriptionItem): Boolean {
-+        if (!subItem.mtlsEnabled) return true
-+        val entries = subItem.mtlsCertificates.orEmpty()
-+        if (entries.isEmpty()) {
-+            toast(R.string.mtls_error_empty)
-+            return false
-+        }
-+        for (entry in entries) {
-+            if (!MtlsCertificateManager.isValidFile(entry.certPath)) {
-+                toast(R.string.mtls_error_cert_missing)
-+                return false
-+            }
-+            if (!MtlsCertificateManager.isValidFile(entry.keyPath)) {
-+                toast(R.string.mtls_error_key_missing)
-+                return false
-+            }
-+            val isClient = entry.usage == MtlsCertificateManager.USAGE_CLIENT
-+            val requireCa = entry.usage == MtlsCertificateManager.USAGE_CLIENT_AUTHORITY
-+            if (!MtlsCertificateManager.validateCertificate(entry.certPath, requireCa)) {
-+                toast(R.string.mtls_error_invalid_cert)
-+                return false
-+            }
-+            val keyValid = if (isClient) {
-+                MtlsCertificateManager.validatePrivateKeyForFetch(entry.keyPath)
-+            } else {
-+                MtlsCertificateManager.validatePrivateKey(entry.keyPath)
-+            }
-+            if (!keyValid) {
-+                toast(R.string.mtls_error_invalid_key)
-+                return false
-+            }
-+        }
-+        val serverCaPath = subItem.serverCaPath
-+        if (!serverCaPath.isNullOrBlank() &&
-+            !MtlsCertificateManager.validateCertificateBundle(serverCaPath)
-+        ) {
-+            toast(R.string.sub_mtls_error_server_ca)
-+            return false
-+        }
-+        return true
-+    }
-+
-+    private fun pickSubscriptionMtlsFile(
-+        entries: MutableList<MtlsCertificateEntry>,
-+        entryId: String,
-+        kind: String,
-+    ) {
-+        val entry = entries.firstOrNull { it.id == entryId } ?: return
-+        val isKeyFile = kind == MtlsCertificateManager.KIND_KEY
-+        val isClient = entry.usage == MtlsCertificateManager.USAGE_CLIENT
-+        val requireCa = !isKeyFile && entry.usage == MtlsCertificateManager.USAGE_CLIENT_AUTHORITY
-+        launchFileChooser { uri ->
-+            if (uri == null) return@launchFileChooser
-+            lifecycleScope.launch {
-+                val imported = withContext(Dispatchers.IO) {
-+                    MtlsCertificateManager.importFile(this@SubEditActivity, uri)
-+                }
-+                if (imported == null) {
-+                    toast(R.string.mtls_error_copy_failed)
-+                    return@launch
-+                }
-+                val valid = withContext(Dispatchers.IO) {
-+                    if (isKeyFile) {
-+                        if (isClient) {
-+                            MtlsCertificateManager.validatePrivateKeyForFetch(imported.path)
-+                        } else {
-+                            MtlsCertificateManager.validatePrivateKey(imported.path)
-+                        }
-+                    } else {
-+                        MtlsCertificateManager.validateCertificate(imported.path, requireCa)
-+                    }
-+                }
-+                if (!valid) {
-+                    withContext(Dispatchers.IO) {
-+                        MtlsCertificateManager.deleteQuietly(this@SubEditActivity, imported.path)
-+                    }
-+                    toast(
-+                        if (isKeyFile) R.string.mtls_error_invalid_key
-+                        else R.string.mtls_error_invalid_cert
-+                    )
-+                    return@launch
-+                }
-+                val index = entries.indexOfFirst { it.id == entryId }
-+                if (index < 0) {
-+                    withContext(Dispatchers.IO) {
-+                        MtlsCertificateManager.deleteQuietly(this@SubEditActivity, imported.path)
-+                    }
-+                    return@launch
-+                }
-+                val current = entries[index]
-+                entries[index] = if (isKeyFile) {
-+                    current.copy(keyPath = imported.path, keyName = imported.displayName)
-+                } else {
-+                    current.copy(certPath = imported.path, certName = imported.displayName)
-+                }
-+            }
-+        }
-+    }
-+
-+    private fun pickSubscriptionServerCa(onPicked: (MtlsCertificateManager.ImportedFile) -> Unit) {
-+        launchFileChooser { uri ->
-+            if (uri == null) return@launchFileChooser
-+            lifecycleScope.launch {
-+                val imported = withContext(Dispatchers.IO) {
-+                    MtlsCertificateManager.importFile(this@SubEditActivity, uri)
-+                }
-+                if (imported == null) {
-+                    toast(R.string.mtls_error_copy_failed)
-+                    return@launch
-+                }
-+                val valid = withContext(Dispatchers.IO) {
-+                    MtlsCertificateManager.validateCertificateBundle(imported.path)
-+                }
-+                if (!valid) {
-+                    withContext(Dispatchers.IO) {
-+                        MtlsCertificateManager.deleteQuietly(this@SubEditActivity, imported.path)
-+                    }
-+                    toast(R.string.mtls_error_invalid_cert)
-+                    return@launch
-+                }
-+                onPicked(imported)
-+            }
-+        }
-+    }
-+
-     private fun deleteServer(): Boolean {
-         if (editSubId.isNotEmpty()) {
-             lifecycleScope.launch(Dispatchers.IO) {
-@@ -129,7 +276,9 @@ fun SubEditScreen(
-     profileSuggestions: List<String>,
-     onBackClick: () -> Unit,
-     onSave: (SubscriptionItem) -> Boolean,
--    onDelete: () -> Unit
-+    onDelete: () -> Unit,
-+    onPickMtlsFile: (MutableList<MtlsCertificateEntry>, String, String) -> Unit,
-+    onPickServerCa: ((MtlsCertificateManager.ImportedFile) -> Unit) -> Unit
- ) {
-     //val context = LocalContext.current
-     var remarks by rememberSaveable { mutableStateOf(initial.remarks.orEmpty()) }
-@@ -147,6 +296,17 @@ fun SubEditScreen(
-     var prevProfile by rememberSaveable { mutableStateOf(initial.prevProfile ?: "") }
-     var nextProfile by rememberSaveable { mutableStateOf(initial.nextProfile ?: "") }
- 
-+    var mtlsEnabled by rememberSaveable { mutableStateOf(initial.mtlsEnabled) }
-+    val mtlsCertificates = rememberSaveable(saver = mtlsCertListSaver) {
-+        initial.mtlsCertificates.orEmpty()
-+            .map { entry ->
-+                if (entry.id.isBlank()) entry.copy(id = UUID.randomUUID().toString()) else entry
-+            }
-+            .toMutableStateList()
-+    }
-+    var serverCaPath by rememberSaveable { mutableStateOf(initial.serverCaPath.orEmpty()) }
-+    var serverCaName by rememberSaveable { mutableStateOf(initial.serverCaName.orEmpty()) }
-+
-     var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
-     var showPrevProfileDialog by rememberSaveable { mutableStateOf(false) }
-     var showNextProfileDialog by rememberSaveable { mutableStateOf(false) }
-@@ -166,6 +326,10 @@ fun SubEditScreen(
-         subItem.prevProfile = prevProfile
-         subItem.nextProfile = nextProfile
-         subItem.allowInsecureUrl = allowInsecureUrl
-+        subItem.mtlsEnabled = mtlsEnabled
-+        subItem.mtlsCertificates = mtlsCertificates.toList()
-+        subItem.serverCaPath = serverCaPath.ifBlank { null }
-+        subItem.serverCaName = serverCaName.ifBlank { null }
-         return subItem
-     }
- 
-@@ -258,6 +422,29 @@ fun SubEditScreen(
-                 checked = allowInsecureUrl,
-                 onCheckedChange = { allowInsecureUrl = it }
-             )
-+            SubscriptionMtlsSection(
-+                enabled = mtlsEnabled,
-+                entries = mtlsCertificates,
-+                serverCaPath = serverCaPath,
-+                serverCaName = serverCaName,
-+                onEnabledChange = { mtlsEnabled = it },
-+                onPickFile = { entryId, kind ->
-+                    onPickMtlsFile(mtlsCertificates, entryId, kind)
-+                },
-+                onDelete = { entryId ->
-+                    mtlsCertificates.removeAll { it.id == entryId }
-+                },
-+                onPickServerCa = {
-+                    onPickServerCa { imported ->
-+                        serverCaPath = imported.path
-+                        serverCaName = imported.displayName
-+                    }
-+                },
-+                onClearServerCa = {
-+                    serverCaPath = ""
-+                    serverCaName = ""
-+                }
-+            )
-             ProfileSelectDialogField(
-                 label = stringResource(R.string.sub_setting_pre_profile),
-                 placeholder = stringResource(R.string.sub_setting_pre_profile_tip),
-diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubscriptionMtlsSection.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubscriptionMtlsSection.kt
-new file mode 100644
-index 0000000000000000000000000000000000000000..a0571d5482fd6a4e58ed42cc0e5e1cee75e3d316
---- /dev/null
-+++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/subscription/SubscriptionMtlsSection.kt
-@@ -0,0 +1,101 @@
-+package com.v2ray.ang.ui.subscription
-+
-+import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.padding
-+import androidx.compose.material3.Card
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.material3.Text
-+import androidx.compose.material3.TextButton
-+import androidx.compose.runtime.Composable
-+import androidx.compose.ui.Alignment
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.res.stringResource
-+import androidx.compose.ui.text.style.TextOverflow
-+import androidx.compose.ui.unit.dp
-+import com.v2ray.ang.R
-+import com.v2ray.ang.dto.entities.MtlsCertificateEntry
-+import com.v2ray.ang.ui.server.MtlsCertificatesSection
-+
-+/**
-+ * Subscription-level mTLS configuration: the certificate list shared by the
-+ * subscription fetch and the imported TLS nodes, plus an optional CA used only
-+ * to verify the subscription server.
-+ *
-+ * Uses a plain [Column] because the subscription editor already scrolls.
-+ */
-+@Composable
-+fun SubscriptionMtlsSection(
-+    enabled: Boolean,
-+    entries: MutableList<MtlsCertificateEntry>,
-+    serverCaPath: String,
-+    serverCaName: String,
-+    onEnabledChange: (Boolean) -> Unit,
-+    onPickFile: (entryId: String, kind: String) -> Unit,
-+    onDelete: (entryId: String) -> Unit,
-+    onPickServerCa: () -> Unit,
-+    onClearServerCa: () -> Unit,
-+    modifier: Modifier = Modifier,
-+) {
-+    Column(
-+        modifier = modifier.fillMaxWidth(),
-+        verticalArrangement = Arrangement.spacedBy(8.dp)
-+    ) {
-+        MtlsCertificatesSection(
-+            enabled = enabled,
-+            entries = entries,
-+            onEnabledChange = onEnabledChange,
-+            onPickFile = onPickFile,
-+            onDelete = onDelete,
-+            title = stringResource(R.string.sub_mtls_enabled),
-+            summary = stringResource(R.string.sub_mtls_enabled_summary)
-+        )
-+
-+        if (enabled) {
-+            Card(
-+                modifier = Modifier
-+                    .fillMaxWidth()
-+                    .padding(horizontal = 16.dp)
-+            ) {
-+                Column(
-+                    modifier = Modifier.padding(12.dp),
-+                    verticalArrangement = Arrangement.spacedBy(4.dp)
-+                ) {
-+                    Row(verticalAlignment = Alignment.CenterVertically) {
-+                        Text(
-+                            text = stringResource(R.string.sub_mtls_server_ca),
-+                            style = MaterialTheme.typography.titleSmall,
-+                            modifier = Modifier.weight(1f)
-+                        )
-+                        if (serverCaPath.isNotBlank()) {
-+                            TextButton(onClick = onClearServerCa) {
-+                                Text(stringResource(R.string.sub_mtls_server_ca_clear))
-+                            }
-+                        }
-+                    }
-+                    Row(
-+                        modifier = Modifier.fillMaxWidth(),
-+                        verticalAlignment = Alignment.CenterVertically
-+                    ) {
-+                        Text(
-+                            text = if (serverCaPath.isBlank()) {
-+                                stringResource(R.string.sub_mtls_server_ca_empty)
-+                            } else {
-+                                serverCaName
-+                            },
-+                            style = MaterialTheme.typography.bodySmall,
-+                            maxLines = 1,
-+                            overflow = TextOverflow.Ellipsis,
-+                            modifier = Modifier.weight(1f)
-+                        )
-+                        TextButton(onClick = onPickServerCa) {
-+                            Text(stringResource(R.string.sub_mtls_server_ca_select))
-+                        }
-+                    }
-+                }
-+            }
-+        }
-+    }
-+}
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt
-index cbcc6f6172b9292a528a5b022c54f24a4b1aefc2..70fc2d30381358e80ccefc0e617f624af448363b 100644
+index 68f409a..6c7b373 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/util/HttpUtil.kt
 @@ -114,7 +114,14 @@ object HttpUtil {
       */
      fun getUrlContent(request: UrlContentRequest): String? {
-         val url = request.url ?: return null
+         val url = request.url?.toHttpUrlOrNull() ?: return null
 -        val client = buildOkHttpClient(request.timeout, request.httpPort, request.proxyUsername, request.proxyPassword, followRedirects = true)
 +        val client = buildOkHttpClient(
 +            request.timeout,
@@ -1325,7 +1259,7 @@ index cbcc6f6172b9292a528a5b022c54f24a4b1aefc2..70fc2d30381358e80ccefc0e617f624a
 +            request.proxyUsername,
 +            request.proxyPassword,
 +            followRedirects = true,
-+            tls = buildTlsContext(request, url, runCatching { URL(url).host }.getOrNull())
++            tls = buildTlsContext(request, url.toString(), runCatching { URL(url.toString()).host }.getOrNull())
 +        )
          val requestBuilder = Request.Builder()
              .url(url)
@@ -1417,10 +1351,10 @@ index cbcc6f6172b9292a528a5b022c54f24a4b1aefc2..70fc2d30381358e80ccefc0e617f624a
      private fun resolveLocation(baseUrl: String, raw: String): String? {
          return try {
              val locUri = URI(raw)
-@@ -292,7 +347,14 @@ object HttpUtil {
+@@ -294,7 +349,14 @@ object HttpUtil {
          targetFile: File
-     ): Boolean {
-         val url = request.url ?: return false
+     ): DownloadResult {
+         val url = request.url ?: return DownloadResult.Failure
 -        val client = buildOkHttpClient(request.timeout, request.httpPort, request.proxyUsername, request.proxyPassword, followRedirects = true)
 +        val client = buildOkHttpClient(
 +            request.timeout,
@@ -1435,7 +1369,7 @@ index cbcc6f6172b9292a528a5b022c54f24a4b1aefc2..70fc2d30381358e80ccefc0e617f624a
              .get()
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/util/MtlsSslContextFactory.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/util/MtlsSslContextFactory.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..456967ef7d91d9b5b8f0d9935ea44ad6290d0faa
+index 0000000..456967e
 --- /dev/null
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/util/MtlsSslContextFactory.kt
 @@ -0,0 +1,164 @@
@@ -1605,7 +1539,7 @@ index 0000000000000000000000000000000000000000..456967ef7d91d9b5b8f0d9935ea44ad6
 +}
 diff --git a/V2rayNG/app/src/main/res/values-zh-rCN/strings_mtls.xml b/V2rayNG/app/src/main/res/values-zh-rCN/strings_mtls.xml
 new file mode 100644
-index 0000000000000000000000000000000000000000..e5a8a494f0fc635bcf67dafafa96bee775203782
+index 0000000..e5a8a49
 --- /dev/null
 +++ b/V2rayNG/app/src/main/res/values-zh-rCN/strings_mtls.xml
 @@ -0,0 +1,27 @@
@@ -1638,7 +1572,7 @@ index 0000000000000000000000000000000000000000..e5a8a494f0fc635bcf67dafafa96bee7
 +</resources>
 diff --git a/V2rayNG/app/src/main/res/values/strings_mtls.xml b/V2rayNG/app/src/main/res/values/strings_mtls.xml
 new file mode 100644
-index 0000000000000000000000000000000000000000..1b51de40399f3ece5b84be4ebff23a1fefea8c9c
+index 0000000..1b51de4
 --- /dev/null
 +++ b/V2rayNG/app/src/main/res/values/strings_mtls.xml
 @@ -0,0 +1,27 @@
@@ -1671,7 +1605,7 @@ index 0000000000000000000000000000000000000000..1b51de40399f3ece5b84be4ebff23a1f
 +</resources>
 diff --git a/V2rayNG/app/src/test/java/com/v2ray/ang/handler/SubscriptionMtlsTest.kt b/V2rayNG/app/src/test/java/com/v2ray/ang/handler/SubscriptionMtlsTest.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..14eda08001e03ae0376b3a3abae919cf88637ec1
+index 0000000..14eda08
 --- /dev/null
 +++ b/V2rayNG/app/src/test/java/com/v2ray/ang/handler/SubscriptionMtlsTest.kt
 @@ -0,0 +1,152 @@
@@ -1829,7 +1763,7 @@ index 0000000000000000000000000000000000000000..14eda08001e03ae0376b3a3abae919cf
 +}
 diff --git a/V2rayNG/app/src/test/java/com/v2ray/ang/util/MtlsSslContextFactoryTest.kt b/V2rayNG/app/src/test/java/com/v2ray/ang/util/MtlsSslContextFactoryTest.kt
 new file mode 100644
-index 0000000000000000000000000000000000000000..0da1204f034584eacb49e75355553fa0303bc8fe
+index 0000000..0da1204
 --- /dev/null
 +++ b/V2rayNG/app/src/test/java/com/v2ray/ang/util/MtlsSslContextFactoryTest.kt
 @@ -0,0 +1,82 @@
