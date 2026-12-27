@@ -514,7 +514,7 @@ index 0000000..78f9a53
 +    }
 +}
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
-index 73c1a21..829c4dd 100644
+index 73c1a21..9b2bb77 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
 @@ -22,8 +22,11 @@ import androidx.compose.material3.Text
@@ -569,10 +569,11 @@ index 73c1a21..829c4dd 100644
      private val viewModel: SubEditViewModel by viewModels()
  
      private val editSubId by lazy { intent.getStringExtra("subId").orEmpty() }
-@@ -82,6 +100,89 @@ class SubEditActivity : BaseComponentActivity() {
+@@ -81,6 +99,90 @@ class SubEditActivity : BaseComponentActivity() {
+         }
      }
  
-     @Composable
++    @Composable
 +    private fun pickSubscriptionMtlsFile(
 +        entries: MutableList<MtlsCertificateEntry>,
 +        entryId: String,
@@ -656,10 +657,10 @@ index 73c1a21..829c4dd 100644
 +        }
 +    }
 +
+     @Composable
      override fun ScreenContent() {
          SubEditScreen(
-             editSubId = editSubId,
-@@ -89,7 +190,11 @@ class SubEditActivity : BaseComponentActivity() {
+@@ -89,7 +191,11 @@ class SubEditActivity : BaseComponentActivity() {
              profileSuggestions = suggestions,
              onBackClick = { finish() },
              onSave = { item -> viewModel.saveSubscription(editSubId, item) },
@@ -672,7 +673,7 @@ index 73c1a21..829c4dd 100644
          )
      }
  }
-@@ -101,7 +206,9 @@ fun SubEditScreen(
+@@ -101,7 +207,9 @@ fun SubEditScreen(
      profileSuggestions: List<String>,
      onBackClick: () -> Unit,
      onSave: (SubscriptionItem) -> Unit,
@@ -683,7 +684,7 @@ index 73c1a21..829c4dd 100644
  ) {
      var remarks by rememberSaveable { mutableStateOf(initial.remarks.orEmpty()) }
      var isRemarksError by rememberSaveable { mutableStateOf(false) }
-@@ -118,6 +225,17 @@ fun SubEditScreen(
+@@ -118,6 +226,17 @@ fun SubEditScreen(
      var prevProfile by rememberSaveable { mutableStateOf(initial.prevProfile ?: "") }
      var nextProfile by rememberSaveable { mutableStateOf(initial.nextProfile ?: "") }
  
@@ -701,7 +702,7 @@ index 73c1a21..829c4dd 100644
      var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
      var showPrevProfileDialog by rememberSaveable { mutableStateOf(false) }
      var showNextProfileDialog by rememberSaveable { mutableStateOf(false) }
-@@ -137,6 +255,10 @@ fun SubEditScreen(
+@@ -137,6 +256,10 @@ fun SubEditScreen(
          subItem.prevProfile = prevProfile
          subItem.nextProfile = nextProfile
          subItem.allowInsecureUrl = allowInsecureUrl
@@ -712,7 +713,7 @@ index 73c1a21..829c4dd 100644
          return subItem
      }
  
-@@ -229,6 +351,29 @@ fun SubEditScreen(
+@@ -229,6 +352,29 @@ fun SubEditScreen(
                  checked = allowInsecureUrl,
                  onCheckedChange = { allowInsecureUrl = it }
              )
@@ -850,7 +851,7 @@ index 0000000..d56119d
 +    }
 +}
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt
-index d07f2a4..6c767d1 100644
+index d07f2a4..110294f 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/server/BaseServerActivity.kt
 @@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringArrayResource
@@ -872,10 +873,11 @@ index d07f2a4..6c767d1 100644
  import com.v2ray.ang.ui.mobile.compose.AppTopBar
  import com.v2ray.ang.ui.mobile.compose.DeleteConfirmDialog
  import com.v2ray.ang.ui.mobile.compose.FormDropdownField
-@@ -52,8 +55,10 @@ import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishDeleted
+@@ -52,8 +55,11 @@ import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishDeleted
  import com.v2ray.ang.ui.mobile.server.ProfileEditorResult.finishSaved
  import com.v2ray.ang.vm.ServerViewModel
  import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.launch
 +import kotlinx.coroutines.Dispatchers
 +import kotlinx.coroutines.withContext
  
@@ -884,7 +886,7 @@ index d07f2a4..6c767d1 100644
  
      protected abstract val serverConfigType: EConfigType
      protected val viewModel: ServerViewModel by viewModels()
-@@ -415,6 +420,11 @@ abstract class BaseServerActivity : BaseComponentActivity() {
+@@ -415,6 +421,11 @@ abstract class BaseServerActivity : BaseComponentActivity() {
                  ) {
                      Text(stringResource(R.string.pinned_ca256_action_fetch))
                  }
@@ -896,7 +898,7 @@ index d07f2a4..6c767d1 100644
              } else if (state.streamSecurity == REALITY) {
                  FormTextField(
                      stringResource(R.string.server_lab_public_key),
-@@ -450,6 +460,66 @@ abstract class BaseServerActivity : BaseComponentActivity() {
+@@ -450,6 +461,66 @@ abstract class BaseServerActivity : BaseComponentActivity() {
          return viewModel.validateCommonConfig(state, config)
      }
  
