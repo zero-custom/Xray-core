@@ -514,7 +514,7 @@ index 0000000..78f9a53
 +    }
 +}
 diff --git a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
-index 73c1a21..95c0e8a 100644
+index 73c1a21..a5cac31 100644
 --- a/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
 +++ b/V2rayNG/app/src/main/java/com/v2ray/ang/ui/mobile/SubEditActivity.kt
 @@ -22,8 +22,11 @@ import androidx.compose.material3.Text
@@ -660,18 +660,20 @@ index 73c1a21..95c0e8a 100644
      @Composable
      override fun ScreenContent() {
          SubEditScreen(
-@@ -89,7 +191,9 @@ class SubEditActivity : BaseComponentActivity() {
+@@ -89,7 +191,11 @@ class SubEditActivity : BaseComponentActivity() {
              profileSuggestions = suggestions,
              onBackClick = { finish() },
              onSave = { item -> viewModel.saveSubscription(editSubId, item) },
 -            onDelete = { viewModel.deleteSubscription(editSubId) }
 +            onDelete = { viewModel.deleteSubscription(editSubId) },
-+            onPickMtlsFile = this::pickSubscriptionMtlsFile,
++            onPickMtlsFile = { entries, entryId, kind ->
++                this@SubEditActivity.pickSubscriptionMtlsFile(entries, entryId, kind)
++            },
 +            onPickServerCa = { onPicked -> pickSubscriptionServerCa(onPicked) }
          )
      }
  }
-@@ -101,7 +205,9 @@ fun SubEditScreen(
+@@ -101,7 +207,9 @@ fun SubEditScreen(
      profileSuggestions: List<String>,
      onBackClick: () -> Unit,
      onSave: (SubscriptionItem) -> Unit,
@@ -682,7 +684,7 @@ index 73c1a21..95c0e8a 100644
  ) {
      var remarks by rememberSaveable { mutableStateOf(initial.remarks.orEmpty()) }
      var isRemarksError by rememberSaveable { mutableStateOf(false) }
-@@ -118,6 +224,17 @@ fun SubEditScreen(
+@@ -118,6 +226,17 @@ fun SubEditScreen(
      var prevProfile by rememberSaveable { mutableStateOf(initial.prevProfile ?: "") }
      var nextProfile by rememberSaveable { mutableStateOf(initial.nextProfile ?: "") }
  
@@ -700,7 +702,7 @@ index 73c1a21..95c0e8a 100644
      var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
      var showPrevProfileDialog by rememberSaveable { mutableStateOf(false) }
      var showNextProfileDialog by rememberSaveable { mutableStateOf(false) }
-@@ -137,6 +254,10 @@ fun SubEditScreen(
+@@ -137,6 +256,10 @@ fun SubEditScreen(
          subItem.prevProfile = prevProfile
          subItem.nextProfile = nextProfile
          subItem.allowInsecureUrl = allowInsecureUrl
@@ -711,7 +713,7 @@ index 73c1a21..95c0e8a 100644
          return subItem
      }
  
-@@ -229,6 +350,29 @@ fun SubEditScreen(
+@@ -229,6 +352,29 @@ fun SubEditScreen(
                  checked = allowInsecureUrl,
                  onCheckedChange = { allowInsecureUrl = it }
              )
